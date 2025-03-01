@@ -41,6 +41,18 @@ services:
     ports:
       - 8989:8989
     restart: unless-stopped
+  prowlarr:
+    image: linuxserver/prowlarr:latest
+    container_name: prowlarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Stockholm
+    volumes:
+      - ./prowlarr/data:/config
+    ports:
+      - 9696:9696
+    restart: unless-stopped
   qbittorrent:
     image: linuxserver/qbittorrent:latest
     container_name: qbittorrent
