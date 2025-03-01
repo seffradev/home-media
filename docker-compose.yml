@@ -1,4 +1,17 @@
 services:
+  radarr:
+    image: linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Stockholm
+    volumes:
+      - ./radarr/data:/config
+      - ./media:/downloads
+    ports:
+      - 7878:7878
+    restart: unless-stopped
   sonarr:
     image: linuxserver/sonarr:latest
     container_name: sonarr
