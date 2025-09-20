@@ -41,6 +41,20 @@ services:
     ports:
       - 8989:8989
     restart: unless-stopped
+  bazarr:
+    image: linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Stockholm
+    volumes:
+      - ./bazarr/data:/config
+      - ./media/Movies:/movies
+      - ./media/Shows:/tv
+    ports:
+      - 6767:6767
+    restart: unless-stopped
   prowlarr:
     image: linuxserver/prowlarr:latest
     container_name: prowlarr
